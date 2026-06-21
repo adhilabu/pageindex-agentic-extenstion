@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PageIndex Web Agent</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-orb"></div>
+        <div class="brand-text">
+          <h1>PageIndex</h1>
+          <span class="badge">WEB AGENT</span>
+        </div>
+      </div>
+      <button id="settings-toggle" class="icon-btn" title="Toggle Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor">
+          <path d="m370-80-16-128q-19-5-39-15t-37-24l-119 50L79-337l103-79q-2-11-2-24t2-24L79-543l80-139 119 50q17-14 37-24t39-15l16-129h160l16 128q19 5 39 15t37 24l119-50 80 139-103 79q2 11 2 24t-2 24l103 79-80 139-119-50q-17 14-37 24t-39 15L590-80H370Zm80-280q50 0 85-35t35-85q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 50 35 85t85 35Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Settings Pane (Collapsible) -->
+    <section id="settings-pane" class="settings-pane hidden">
+      <div class="form-group">
+        <label for="api-key">OpenAI API Key</label>
+        <input type="password" id="api-key" placeholder="sk-proj-..." />
+      </div>
+      
+      <div class="form-group">
+        <label for="api-endpoint">API Endpoint (Optional)</label>
+        <input type="text" id="api-endpoint" placeholder="https://api.openai.com/v1/chat/completions" />
+      </div>
+
+      <div class="form-group">
+        <label for="model-name">Model Name</label>
+        <input type="text" id="model-name" value="gpt-4o-mini" placeholder="e.g. gpt-4o-mini, gpt-4o" />
+      </div>
+      <button id="settings-save-btn" class="secondary-btn">Save Configurations</button>
+    </section>
+
+    <!-- Input Section -->
+    <main class="main-content">
+      <div class="input-panel">
+        <textarea id="query-input" placeholder="What workflow would you like to automate on this page? (e.g. 'Search for PageIndex and click on the first result')"></textarea>
+        <div class="actions-row">
+          <button id="run-btn" class="primary-btn">
+            <span>Run Agent</span>
+            <div class="btn-loader hidden"></div>
+          </button>
+          <button id="stop-btn" class="danger-btn hidden">Stop</button>
+        </div>
+      </div>
+
+      <!-- Execution Status Panel -->
+      <div class="status-panel">
+        <span class="status-indicator idle" id="status-badge">Idle</span>
+        <span class="status-text" id="status-text">Ready to launch agent.</span>
+      </div>
+
+      <!-- Results Tabs -->
+      <div class="tabs-container">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="logs-tab">Agent Steps</button>
+          <button class="tab-btn" data-tab="tree-tab">Page Tree Index</button>
+          <button class="tab-btn" data-tab="history-tab">History</button>
+        </div>
+        
+        <div class="tabs-content">
+          <!-- Logs Tab -->
+          <div id="logs-tab" class="tab-pane active">
+            <div id="logs-list" class="logs-list">
+              <div class="empty-state">
+                <p>Steps, actions, and LLM reasoning steps will appear here in real-time during execution.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Tree Structure Tab -->
+          <div id="tree-tab" class="tab-pane">
+            <div class="tree-controls-row">
+              <label for="tree-step-select">Step Version:</label>
+              <select id="tree-step-select" class="tree-select-dropdown">
+                <option value="current">Current Page Tree</option>
+              </select>
+            </div>
+            <pre id="tree-view" class="tree-view-code">No page tree index built yet. Page tree structures are generated dynamically on run start.</pre>
+          </div>
+
+          <!-- History Tab -->
+          <div id="history-tab" class="tab-pane">
+            <div class="history-controls">
+              <button id="clear-history-btn" class="secondary-btn small-btn">Clear History</button>
+            </div>
+            <div id="history-list" class="history-list">
+              <div class="empty-state">
+                <p>No past runs in history. Run the agent to save conversations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer Stats -->
+    <footer class="app-footer">
+      <div class="stat-item">
+        <span class="stat-label">Time</span>
+        <span class="stat-val" id="stat-time">0.0s</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">LLM Calls</span>
+        <span class="stat-val" id="stat-calls">0</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">Tokens</span>
+        <span class="stat-val" id="stat-tokens">0</span>
+      </div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

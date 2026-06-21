@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "PageIndex Web Automation Agent",
+  "version": "1.0.0",
+  "description": "PageIndex-style hierarchical indexing and reasoning-based web automation agent.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "PageIndex Web Agent"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
